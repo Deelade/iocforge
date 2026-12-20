@@ -1,0 +1,7 @@
+SOC triage notes 2026-12-18
+Phishing site: hxxps://paypa1-verify[.]top/login[.]php
+Payload: hxxp://185[.]220[.]101[.]45:8080/update[.]exe
+Sender: billing[@]paypa1-verify[.]top
+Hash: 44d88612fea8a8f36de82e1278abb02f
+CVE-2024-12345 seen in the exploit kit
+Benign internal host: 10.0.0.5

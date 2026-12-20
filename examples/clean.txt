@@ -1,0 +1,4 @@
+Internal wiki: https://wiki.example.org/runbook
+Package index: https://pypi.org/simple/
+Mirror: https://downloads.example.com/tools/agent.tar.gz
+Contact: ops@example.com

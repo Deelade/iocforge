@@ -1,0 +1,13 @@
+From: "PayPal Security" <service@paypa1-secure.com>
+Reply-To: helpdesk@paypa1-secure.xyz
+Subject: Verify your account now
+
+Please confirm your password at:
+http://192.168.1.10:8080/account/verify.ps1
+
+Or use https://paypa1-secure.com/login?next=/home
+
+Lookalike domain: paypa1-secure.xyz
+Sender IP: 203.0.113.50
+
+Contact: helpdesk@paypa1-secure.xyz

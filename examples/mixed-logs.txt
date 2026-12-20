@@ -1,0 +1,6 @@
+Dec 18 09:14:02 web01 sshd[2211]: Failed password for admin from 198.51.100.23 port 51122 ssh2
+Dec 18 09:14:05 web01 sshd[2211]: Failed password for admin from 198.51.100.23 port 51123 ssh2
+Dec 18 09:15:10 app01 kernel: CVE-2023-23397 exploit attempt from 203.0.113.77
+Dec 18 09:16:00 dns01 named[900]: query malware-c2.buzz from 10.1.2.3
+Dec 18 09:17:00 web01 app: sha1 2fd4e1c67a2d28fced849ee1bb76e7391b93eb12 and sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Dec 18 09:18:00 web01 app: beacon to https://cdn.updates-check.xyz/gate.php
