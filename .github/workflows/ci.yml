@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Demo extract defanged report (expected exit code 1)
+        run: |
+          set +e
+          python -m iocforge extract examples/defanged-report.txt --format text
+          code=$?
+          test "$code" -eq 1
+      - name: Demo extract phishing email as JSON (expected exit code 1)
+        run: |
+          set +e
+          python -m iocforge extract examples/phishing-email.txt --format json -o "${RUNNER_TEMP}/iocforge.json"
+          code=$?
+          test "$code" -eq 1
+          test -s "${RUNNER_TEMP}/iocforge.json"
+      - name: Demo extract logs with medium threshold (expected exit code 1)
+        run: |
+          set +e
+          python -m iocforge extract examples/mixed-logs.txt --min-severity medium
+          code=$?
+          test "$code" -eq 1
+      - name: Demo clean file passes (expected exit code 0)
+        run: python -m iocforge extract examples/clean.txt --format csv
+      - name: Demo defang and refang
+        run: |
+          python -m iocforge defang "https://example.com/login" > /tmp/defanged.txt
+          python -m iocforge refang "$(cat /tmp/defanged.txt)"
+      - name: Demo rules command
+        run: python -m iocforge rules > /dev/null
